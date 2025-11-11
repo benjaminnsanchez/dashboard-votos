@@ -6,7 +6,7 @@ export default function VoteDashboard() {
   const [loading, setLoading] = useState(true)
 const [update , setUpdate] = useState(false)
   const url = "https://conteo-de-votos-2025.vercel.app/stands"
-   const votosCicloBasico = data?.filter((vuelo) => vuelo.orientacion === "Ciclo Basico") || [];
+   const votosCicloBasico = data?.filter((vuelo) => vuelo.orientacion !== "Electromecanica"&& vuelo.orientacion !=="Química"&& vuelo.orientacion !=="EPS" && vuelo.orientacion !=="Programación") || [];
      const votosCicloSuperior = data?.filter((vuelo) => vuelo.orientacion !== "Ciclo Basico") || [];
   const updateState = ()=>{
     if(update===false){

@@ -43,8 +43,13 @@ body, .dashboard {
   padding: 8px 16px;
   border-radius: 6px;
   cursor: default;
+    transition: .2s;
 }
-
+.update-btn:hover{
+  cursor: pointer;
+  scale: calc(1.1);
+  transition: .2s;
+}
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
