@@ -5,6 +5,8 @@ export default function VoteDashboard() {
   const [data, setData] = useState([])
   const [loading, setLoading] = useState(true)
 const [update , setUpdate] = useState(false)
+const standsCicloSuperior = data?.filter((vuelo) => vuelo.orientacion !== "Ciclo Basico") || [];
+const standsCicloBasico = data?.filter((vuelo) => vuelo.orientacion !== "Electromecanica"&& vuelo.orientacion !=="Química"&& vuelo.orientacion !=="EPS" && vuelo.orientacion !=="Programación") || [];
   const url = "https://conteo-de-votos-2025.vercel.app/stands"
    const votosCicloBasico = data?.filter((vuelo) => vuelo.orientacion !== "Electromecanica"&& vuelo.orientacion !=="Química"&& vuelo.orientacion !=="EPS" && vuelo.orientacion !=="Programación") || [];
      const votosCicloSuperior = data?.filter((vuelo) => vuelo.orientacion !== "Ciclo Basico") || [];
@@ -41,7 +43,7 @@ const [update , setUpdate] = useState(false)
   
   const top3CicloBasico = [...votosCicloBasico].sort((a, b) => b.votos - a.votos).slice(0, 3);
    const top3CicloSuperior = [...votosCicloSuperior].sort((a, b) => b.votos - a.votos).slice(0, 3);
-
+console.log(standsCicloBasico)
   return (
     <>
         <div className="dashboard">
@@ -55,7 +57,7 @@ const [update , setUpdate] = useState(false)
 
       <div className="stats-grid">
         <StatCard title="Votos Totales" value={totalVotesCicloSuperior.toLocaleString()} />
-        <StatCard title="Stands Totales" value={votosCicloSuperior.length} />
+        <StatCard title="Stands Totales" value={standsCicloSuperior.length} />
         <StatCard title="Stand Ganador" value={leaderCicloSuperior.nombre} />
       </div>
 
@@ -112,7 +114,7 @@ const [update , setUpdate] = useState(false)
 
       <div className="stats-grid">
         <StatCard title="Votos Totales" value={totalVotesCicloBasico.toLocaleString()} />
-        <StatCard title="Stands Totales" value={votosCicloBasico.length} />
+        <StatCard title="Stands Totales" value={standsCicloBasico.length} />
         <StatCard title="Stand Ganador" value={leaderCicloBasico.nombre} />
       </div>
 
